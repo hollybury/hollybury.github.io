@@ -29,7 +29,8 @@ header nav {
 
 header h1 {
   font-family: "Ribeye", cursive;
-  font-color: #FFFFFF;
+  color: #FFFFFF;
+  font-size: 3rem;
 }
 
 
