@@ -1,0 +1,16 @@
+---
+layout: default
+title: Gallery
+---
+
+<h2>Gallery</h2>
+<p>A collection of my favourite pictures.</p>
+
+<div class="gallery">
+  {% for image in site.data.gallery %}
+    <figure>
+      <img src="{{ image.file | relative_url }}" alt="{{ image.alt }}">
+      <figcaption>{{ image.caption }}</figcaption>
+    </figure>
+  {% endfor %}
+</div>
