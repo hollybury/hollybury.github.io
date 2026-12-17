@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="270" viewBox="0 0 600 540">
+  <defs>
+    <radialGradient id="berry" cx="35%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#FF7070"/>
+      <stop offset="55%" stop-color="#E53935"/>
+      <stop offset="100%" stop-color="#8E0000"/>
+    </radialGradient>
+
+    <path id="leafSpiky" d="M0,0 C22,-6 40,-30 42,-50 L50,-58 L42,-64 L48,-72 L40,-78 L46,-86 L36,-92 L42,-100 L30,-106 L34,-114 L20,-118 L0,-132 L-20,-118 L-34,-114 L-30,-106 L-42,-100 L-36,-92 L-46,-86 L-40,-78 L-48,-72 L-40,-64 L-50,-58 L-42,-50 C-40,-30 -22,-6 0,0 Z"/>
+    <path id="midrib" d="M0,-2 L0,-128" fill="none" stroke-linecap="round"/>
+    <path id="shine" d="M-14,-18 Q-22,-60 -8,-102" fill="none" stroke="#6FB57C" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+
+    <!-- One complete holly sprig, drawn around the point (150, 205) -->
+    <g id="sprig">
+      <use href="#leafSpiky" fill="#14532D" transform="translate(150 205) rotate(-6) scale(0.7 0.72)"/>
+      <use href="#shine" transform="translate(150 205) rotate(-6) scale(0.7 0.72)"/>
+      <use href="#midrib" stroke="#3F8F55" stroke-width="2" transform="translate(150 205) rotate(-6) scale(0.7 0.72)"/>
+
+      <use href="#leafSpiky" fill="#0F4425" transform="translate(150 205) rotate(-50) scale(0.62 0.66)"/>
+      <use href="#shine" transform="translate(150 205) rotate(-50) scale(0.62 0.66)"/>
+      <use href="#midrib" stroke="#3F8F55" stroke-width="2" transform="translate(150 205) rotate(-50) scale(0.62 0.66)"/>
+
+      <use href="#leafSpiky" fill="#17592F" transform="translate(150 205) rotate(44) scale(0.58 0.62)"/>
+      <use href="#shine" transform="translate(150 205) rotate(44) scale(0.58 0.62)"/>
+      <use href="#midrib" stroke="#3F8F55" stroke-width="2" transform="translate(150 205) rotate(44) scale(0.58 0.62)"/>
+
+      <use href="#leafSpiky" fill="#0F4425" transform="translate(150 205) rotate(-98) scale(0.5 0.52)"/>
+      <use href="#midrib" stroke="#3F8F55" stroke-width="2" transform="translate(150 205) rotate(-98) scale(0.5 0.52)"/>
+
+      <use href="#leafSpiky" fill="#14532D" transform="translate(150 205) rotate(86) scale(0.46 0.5)"/>
+      <use href="#midrib" stroke="#3F8F55" stroke-width="2" transform="translate(150 205) rotate(86) scale(0.46 0.5)"/>
+
+      <path d="M150,205 Q152,196 158,190" stroke="#5D4037" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+      <circle cx="136" cy="206" r="10.5" fill="url(#berry)"/>
+      <circle cx="152" cy="202" r="10.5" fill="url(#berry)"/>
+      <circle cx="168" cy="208" r="10.5" fill="url(#berry)"/>
+      <circle cx="128" cy="220" r="10.5" fill="url(#berry)"/>
+      <circle cx="144" cy="218" r="10.5" fill="url(#berry)"/>
+      <circle cx="160" cy="218" r="10.5" fill="url(#berry)"/>
+      <circle cx="176" cy="222" r="10.5" fill="url(#berry)"/>
+      <circle cx="120" cy="234" r="10.5" fill="url(#berry)"/>
+      <circle cx="136" cy="233" r="10.5" fill="url(#berry)"/>
+      <circle cx="152" cy="233" r="10.5" fill="url(#berry)"/>
+      <circle cx="168" cy="235" r="10.5" fill="url(#berry)"/>
+      <circle cx="184" cy="236" r="10.5" fill="url(#berry)"/>
+      <circle cx="132" cy="248" r="10.5" fill="url(#berry)"/>
+      <circle cx="148" cy="248" r="10.5" fill="url(#berry)"/>
+      <circle cx="164" cy="249" r="10.5" fill="url(#berry)"/>
+      <circle cx="180" cy="250" r="10.5" fill="url(#berry)"/>
+
+      <circle cx="132.5" cy="202.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="148.5" cy="198.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="164.5" cy="204.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="124.5" cy="216.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="140.5" cy="214.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="156.5" cy="214.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="172.5" cy="218.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="116.5" cy="230.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="132.5" cy="229.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="148.5" cy="229.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="164.5" cy="231.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="180.5" cy="232.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="128.5" cy="244.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="144.5" cy="244.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="160.5" cy="245.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="176.5" cy="246.5" r="2.4" fill="#FFFFFF" opacity="0.8"/>
+    </g>
+  </defs>
+
+  <!-- Checkerboard: each 300x270 cell has a sprig on alternating squares -->
+  <!-- Top-left cell: sprig centred at (150, 135), scaled to 75% -->
+  <use href="#sprig" transform="translate(37.5 -18.75) scale(0.75)"/>
+  <!-- Bottom-right cell: sprig centred at (450, 405), scaled to 75% -->
+  <use href="#sprig" transform="translate(337.5 251.25) scale(0.75)"/>
+</svg>

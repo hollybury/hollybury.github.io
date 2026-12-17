@@ -1,8 +1,8 @@
 body {
   background-color: #87CEFA;
-  background-image: url("assets/images/holly-background.svg");
+  background-image: url("/assets/images/holly-background.svg");
   background-repeat: repeat;
-  background-size: 200px 200px;
+  background-size: 300px 270px;
 }
 
 main {
