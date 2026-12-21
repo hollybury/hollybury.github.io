@@ -1,17 +1,37 @@
 ---
-layout: default
-title: Blog
 ---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Holly's Berried Treasures</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Holly's Berried Treasures</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+  </header>
 
-<h2>Blog</h2>
-<p>My latest posts and updates.</p>
+  <main>
+    <h2>Blog</h2>
+    {% for post in site.posts %}
+      <article>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p><em>{{ post.date | date: "%B %-d, %Y" }}</em></p>
+        <p>{{ post.excerpt | strip_html }}</p>
+      </article>
+    {% endfor %}
+  </main>
 
-<ul class="post-list">
-  {% for post in site.posts %}
-    <li>
-      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-      <p><small>{{ post.date | date: "%B %-d, %Y" }}</small></p>
-      <p>{{ post.excerpt }}</p>
-    </li>
-  {% endfor %}
-</ul>
+  <footer>
+    <p>&copy; 2026 Holly's Berried Treasures</p>
+  </footer>
+</body>
+</html>
+

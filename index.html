@@ -6,24 +6,6 @@
   <title>Holly's Berried Treasures</title>
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
-<script>
-  const slides = document.querySelectorAll('.slide');
-  const nextButton = document.querySelector('.next');
-  const prevButton = document.querySelector('.prev');
-  let current = 0;
-
-  function showSlide(index) {
-    slides[current].classList.remove('active');
-    current = (index + slides.length) % slides.length;
-    slides[current].classList.add('active');
-  }
-
-  if (nextButton && prevButton && slides.length > 0) {
-    nextButton.addEventListener('click', () => showSlide(current + 1));
-    prevButton.addEventListener('click', () => showSlide(current - 1));
-    setInterval(() => showSlide(current + 1), 6000);
-  }
-</script>
 <body>
   <header>
     <h1>Holly's Berried Treasures</h1>
@@ -34,26 +16,11 @@
     </nav>
   </header>
 
-  <!--<section class="carousel" aria-label="Featured media">
-  <div class="slide active">
-    <img src="/assets/images/gallery/photo1.jpg" alt="Description of photo one">
-    <p class="caption">Caption for photo one</p>
-  </div>
-  <div class="slide">
-    <img src="/assets/images/gallery/photo2.jpg" alt="Description of photo two">
-    <p class="caption">Caption for photo two</p>
-  </div>
-  <div class="slide">
-    <img src="/assets/images/gallery/photo3.jpg" alt="Description of photo three">
-    <p class="caption">Caption for photo three</p>
-  </div>
-  <button class="prev" aria-label="Previous slide">&#10094;</button>
-  <button class="next" aria-label="Next slide">&#10095;</button>
-</section> -->
->
-    <h2>Welcome</h2>
-    <p>This is my personal website. Read my latest posts on the <a href="blog.html">blog</a> or browse the <a href="gallery.html">gallery</a>.</p>
+   <main>
+    <h2>Welcome to the Berry Patch!!</h2>
+    <p>My name is Holly and this is my personal website where I document my emotions, thoughts, feelings, insights, and intentions. I am a current student and longtime learner. I am a Pisces sun, Taurus rising, and Sagittarius moon (the rest of my chart is fun too!). I grew up in the PNW of the USA and that left a deep impression on me. I hope you will find my site to be of some interest or value to you. Have a sweet day!</p>
   </main>
+
 
   <footer>
     <p>&copy; 2026 My Website</p>
