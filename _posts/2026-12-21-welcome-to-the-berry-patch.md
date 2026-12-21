@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "Welcome to the Berry Patch"
+date: 2026-12-21
 ---
 
 As I sit here, in the sweltering heat of another Brazilian December, I listen to System of a Down. They are on e of mine and my husband's favorite bands to listen to lately while sitting next to each on our computers.  Well, his computers.
