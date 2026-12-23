@@ -3,18 +3,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog | Holly's Berried Treasures</title>
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
+  <script>
+    const themeButton = document.getElementById('theme-toggle');
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      themeButton.textContent = isDark ? 'Light mode' : 'Dark mode';
+    }
+
+    applyTheme(document.documentElement.classList.contains('dark'));
+
+    themeButton.addEventListener('click', () => {
+      const isDark = !document.documentElement.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      applyTheme(isDark);
+    });
+  </script>
 <body>
   <header>
     <h1>Holly's Berried Treasures</h1>
     <nav>
       <a href="index.html">Home</a>
       <a href="blog.html">Blog</a>
-      <a href="gallery.html">Gallery</a>
+      <a href="gallery.html">Gallery</a>       <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+ 
     </nav>
   </header>
 

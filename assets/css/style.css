@@ -70,3 +70,41 @@ footer {
   text-align: center;
   margin-top: 1rem;
 }
+
+.theme-toggle {
+  font-family: "Fedoro", cursive;
+  font-size: 1.4625rem;
+  color: #222222;
+  background-color: #FFFFFF;
+  padding: 0.68rem 1.53rem;
+  border-radius: 8px;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+  min-width: 6.8rem;
+}
+
+.dark body {
+  background-color: #0B0B0B;
+  color: #F0F0F0;
+}
+
+.dark main {
+  background-color: #1E1E1E;
+  color: #F0F0F0;
+}
+
+.dark main a {
+  color: #9FD8FF;
+}
+
+.dark header nav a,
+.dark .theme-toggle {
+  background-color: #1E1E1E;
+  color: #F0F0F0;
+  border-color: #F0F0F0;
+}
+
+.dark header nav a:hover,
+.dark .theme-toggle:hover {
+  background-color: #333333;
+}
