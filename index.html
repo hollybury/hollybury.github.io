@@ -1,17 +1,71 @@
+---
+layout: default
+title: Gallery
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script>
-    if (localStorage.getItem('theme') === 'dark') {
-      document.documentElement.classList.add('dark');
-    }
-  </script>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Holly's Berried Treasures</title>
   <link rel="stylesheet" href="/assets/css/style.css">
+  <script>
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
 </head>
+<body>
+  <header>
+    <h1>Holly's Berried Treasures</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="gallery.html">Gallery</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Welcome to the Berry Patch!!</h2>
+    <p>My name is Holly and this is my personal website where I document my emotions, thoughts, feelings, insights, and intentions. I am a current student and longtime learner. I am a Pisces sun, Taurus rising, and Sagittarius moon (the rest of my chart is fun too!). I grew up in the PNW of the USA and that left a deep impression on me. I hope you will find my site to be of some interest or value to you. Have a sweet day!</p>
+  <section class="carousel" id="carousel">
+  <div class="carousel-track">
+    {% for item in site.data.gallery %}
+      <figure class="slide{% if forloop.first %} active{% endif %}">
+        <img src="{{ item.file | prepend: '/assets/images/gallery/' | relative_url }}" alt="{{ item.alt }}">
+        <figcaption>{{ item.caption }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+  <div class="carousel-controls">
+    <button type="button" class="theme-toggle" id="prev">Previous</button>
+    <button type="button" class="theme-toggle" id="next">Next</button>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const slides = document.querySelectorAll('#carousel .slide');
+    if (slides.length === 0) return;
+    let current = 0;
+
+    function show(index) {
+      slides[current].classList.remove('active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+    }
+
+    document.getElementById('prev').addEventListener('click', () => show(current - 1));
+    document.getElementById('next').addEventListener('click', () => show(current + 1));
+  })();
+</script>
+</main>
+
+  <footer>
+    <p>&copy; 2026 My Website</p>
+  </footer>
+
   <script>
     const themeButton = document.getElementById('theme-toggle');
 
@@ -28,25 +82,6 @@
       applyTheme(isDark);
     });
   </script>
-<body>
-  <header>
-    <h1>Holly's Berried Treasures</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="blog.html">Blog</a>
-      <a href="gallery.html">Gallery</a>       <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
-
-    </nav>
-  </header>
-
-   <main>
-    <h2>Welcome to the Berry Patch!!</h2>
-    <p>My name is Holly and this is my personal website where I document my emotions, thoughts, feelings, insights, and intentions. I am a current student and longtime learner. I am a Pisces sun, Taurus rising, and Sagittarius moon (the rest of my chart is fun too!). I grew up in the PNW of the USA and that left a deep impression on me. I hope you will find my site to be of some interest or value to you. Have a sweet day!</p>
-  </main>
-
-
-  <footer>
-    <p>&copy; 2026 My Website</p>
-  </footer>
 </body>
 </html>
+

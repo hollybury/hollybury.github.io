@@ -1,17 +1,48 @@
+---
+title: Gallery | Holly's Berried Treasures
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>
     if (localStorage.getItem('theme') === 'dark') {
       document.documentElement.classList.add('dark');
     }
   </script>
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gallery | Holly's Berried Treasures</title>
-  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
+<body>
+  <header>
+    <h1>Holly's Berried Treasures</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="gallery.html">Gallery</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Gallery</h2>
+    <p>A collection of my photography and photos of my artwork.</p>
+
+    <div class="gallery-grid">
+      {% for item in site.data.gallery %}
+        <figure>
+          <img src="{{ item.file | prepend: '/assets/images/gallery/' | relative_url }}" alt="{{ item.alt }}">
+          <figcaption>{{ item.caption }}</figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Holly's Berried Treasures</p>
+  </footer>
+
   <script>
     const themeButton = document.getElementById('theme-toggle');
 
@@ -28,32 +59,5 @@
       applyTheme(isDark);
     });
   </script>
-<body>
-  <header>
-    <h1>Holly's Berried Treasures</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="blog.html">Blog</a>
-      <a href="gallery.html">Gallery</a>       <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
-  
-    </nav>
-  </header>
-
-  <main>
-    <h2>Gallery</h2>
-    <p>A collection of my photography and photos of my artwork.</p>
-
-    <!-- Add images here once you're ready. Example:
-    <figure>
-      <img src="/assets/images/gallery/photo1.jpg" alt="Description of photo one">
-      <figcaption>Caption for photo one</figcaption>
-    </figure>
-    -->
-  </main>
-
-  <footer>
-    <p>&copy; 2026 Holly's Berried Treasures</p>
-  </footer>
 </body>
 </html>
-
