@@ -1,3 +1,20 @@
+---
+layout: default
+title: Gallery | Holly's Berried Treasures
+---
+<main>
+  <h2>Gallery</h2>
+  <p>A collection of my photography and photos of my artwork.</p>
+
+  <div class="gallery-grid">
+    {% for item in site.data.gallery %}
+      <figure>
+        <img src="{{ item.file | prepend: '/assets/images/gallery/' | relative_url }}" alt="{{ item.alt }}">
+        <figcaption>{{ item.caption }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</main>
 <!DOCTYPE html>
 <html lang="en">
 <head>

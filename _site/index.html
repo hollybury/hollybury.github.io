@@ -1,122 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gallery | hollybury.github.io</title>
-  <link rel="stylesheet" href="/assets/css/style.css">
-</head>
-<body>
-  <header>
-    <h1>Holly's Berried Treasures</h1>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/blog.html">Blog</a>
-      <a href="/gallery.html">Gallery</a>
-    </nav>
-  </header>
-
-  <main>
-    ---
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Holly's Berried Treasures</title>
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <script>
-    if (localStorage.getItem('theme') === 'dark') {
-      document.documentElement.classList.add('dark');
-    }
-  </script>
-</head>
-<body>
-  <header>
-    <h1>Holly's Berried Treasures</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="blog.html">Blog</a>
-      <a href="gallery.html">Gallery</a>
-      <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
-    </nav>
-  </header>
+layout: default
+title: Holly's Berried Treasures
+---
+<main>
+  <section class="carousel" id="carousel">
+    <div class="carousel-track">
+      {% for item in site.data.gallery %}
+        <figure class="slide{% if forloop.first %} active{% endif %}">
+          <img src="{{ item.file | prepend: '/assets/images/gallery/' | relative_url }}" alt="{{ item.alt }}">
+          <figcaption>{{ item.caption }}</figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+    <div class="carousel-controls">
+      <button type="button" class="theme-toggle" id="prev">Previous</button>
+      <button type="button" class="theme-toggle" id="next">Next</button>
+    </div>
+  </section>
 
-  <main><section class="carousel" id="carousel">
-  <div class="carousel-track">
-    
-      <figure class="slide active">
-        <img src="/assets/images/gallery/courage.jpg" alt="A hand-drawn image of Courage the Cowardly Dog">
-        <figcaption>An image of Courage the Cowardly Dog drawn by me for a college course I took in Fall 2026.</figcaption>
-      </figure>
-    
-      <figure class="slide">
-        <img src="/assets/images/gallery/decrepit-conquest.jpg" alt="Multicolored tiled steps overgrown with moss and vegetation">
-        <figcaption>A picture I took of some of the stairs at Mirante Granja Guarani, ruins from the Portuguese colonial era in Teresópolis, Brazil.</figcaption>
-      </figure>
-    
-      <figure class="slide">
-        <img src="/assets/images/gallery/goober-domino.jpg" alt="A sweet tuxedo cat with its leg up, cleaning itself">
-        <figcaption>A picture I took of my cat, Domino, mid-cleaning himself.</figcaption>
-      </figure>
-    
-      <figure class="slide">
-        <img src="/assets/images/gallery/hike-outlook.jpg" alt="The view from the top of a hike in Brazil, showing tall peaks and dense forests">
-        <figcaption>A picture I took at the peak of a hike near Pedra da Tartaruga.</figcaption>
-      </figure>
-    
-      <figure class="slide">
-        <img src="/assets/images/gallery/minas.jpg" alt="A distant shot of a bridge covered in foliage, with the river running high and a pink flower in the foreground">
-        <figcaption>A picture I took of a bridge on my husband's family's property in Minas Gerais.</figcaption>
-      </figure>
-    
-      <figure class="slide">
-        <img src="/assets/images/gallery/mountain.jpg" alt="A panoramic view of mountains in Teresópolis, Brazil, including lush forests and the famous Dedo de Deus (Finger of God)">
-        <figcaption>A panoramic image I took, including Dedo de Deus (Finger of God) in Teresópolis, Brazil.</figcaption>
-      </figure>
-    
-      <figure class="slide">
-        <img src="/assets/images/gallery/needle.jpg" alt="A drawing I made of a sewing needle with colorful patterns for a college course in Fall 2026">
-        <figcaption>My take on a sewing needle for a Fall 2026 course.</figcaption>
-      </figure>
-    
-      <figure class="slide">
-        <img src="/assets/images/gallery/on-the-train.jpg" alt="A patch of jungle scenery seen through the window of a moving train">
-        <figcaption>The best picture I could get of my husband and me ascending on the Corcovado train through the jungle to Cristo Redentor (Christ the Redeemer).</figcaption>
-      </figure>
-    
-      <figure class="slide">
-        <img src="/assets/images/gallery/Onyx-mountain.jpg" alt="A large stone mound that looks like a mountain, with a man on top waving both arms">
-        <figcaption>A picture I took of my husband on top of Pedra da Tartaruga.</figcaption>
-      </figure>
-    
-      <figure class="slide">
-        <img src="/assets/images/gallery/owl-butterfly.jpg" alt="A large owl butterfly hanging on to the outside screen of a window">
-        <figcaption>The best picture I could take of this amazing moment, seeing the huge butterfly so close to me.</figcaption>
-      </figure>
-    
-      <figure class="slide">
-        <img src="/assets/images/gallery/rio-sunset.jpg" alt="A sunset seen from a moving car across a barren landscape with some buildings">
-        <figcaption>A picture I took of the sunset on a ride home in Rio.</figcaption>
-      </figure>
-    
-      <figure class="slide">
-        <img src="/assets/images/gallery/shrooms.jpg" alt="Dug-up mushrooms showing their fronds and stems, with dirt at the base">
-        <figcaption>A picture I took of some interesting mushrooms that grew in our garden</figcaption>
-      </figure>
-    
-      <figure class="slide">
-        <img src="/assets/images/gallery/genny.jpg" alt="A picture of a beautiful green eyed long haired tabby laying on a patterned black and white blanket">
-        <figcaption>The late and great, gorgeous Genevieve</figcaption>
-      </figure>
-    
-  </div>
-  <div class="carousel-controls">
-    <button type="button" class="theme-toggle" id="prev">Previous</button>
-    <button type="button" class="theme-toggle" id="next">Next</button>
-  </div>
-</section>
+  <h2>Welcome to the Berry Patch!!</h2>
+  <p>My name is Holly and this is my personal website where I document my emotions, thoughts, feelings, insights, and intentions. I am a current student and longtime learner. I am a Pisces sun, Taurus rising, and Sagittarius moon (the rest of my chart is fun too!). I grew up in the PNW of the USA and that left a deep impression on me. I hope you will find my site to be of some interest or value to you. Have a sweet day!</p>
+</main>
 
 <script>
   (function () {
@@ -134,36 +38,3 @@
     document.getElementById('next').addEventListener('click', () => show(current + 1));
   })();
 </script>
-    <h2>Welcome to the Berry Patch!!</h2>
-    <p>My name is Holly and this is my personal website where I document my emotions, thoughts, feelings, insights, and intentions. I am a current student and longtime learner. I am a Pisces sun, Taurus rising, and Sagittarius moon (the rest of my chart is fun too!). I grew up in the PNW of the USA and that left a deep impression on me. I hope you will find my site to be of some interest or value to you. Have a sweet day!</p>
-  <footer>
-    <p>&copy; 2026 My Website</p>
-  </footer>
-
-  <script>
-    const themeButton = document.getElementById('theme-toggle');
-
-    function applyTheme(isDark) {
-      document.documentElement.classList.toggle('dark', isDark);
-      themeButton.textContent = isDark ? 'Light mode' : 'Dark mode';
-    }
-
-    applyTheme(document.documentElement.classList.contains('dark'));
-
-    themeButton.addEventListener('click', () => {
-      const isDark = !document.documentElement.classList.contains('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      applyTheme(isDark);
-    });
-  </script>
-</body>
-</html>
-
-
-  </main>
-
-  <footer>
-    <p>&copy; 2027 hollybury.github.io</p>
-  </footer>
-</body>
-</html>
