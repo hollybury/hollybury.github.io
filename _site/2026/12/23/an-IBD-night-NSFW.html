@@ -3,21 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>An IBD Night | hollybury.github.io</title>
+  <title>An IBD Night</title>
   <link rel="stylesheet" href="/assets/css/style.css">
+  <script>
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
 </head>
 <body>
   <header>
     <h1>Holly's Berried Treasures</h1>
     <nav>
-      <a href="/">Home</a>
-      <a href="/blog.html">Blog</a>
-      <a href="/gallery.html">Gallery</a>
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="gallery.html">Gallery</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
     </nav>
   </header>
 
-  <main>
-    <p>Last night was wretched. Plain and simple. My husband has Inflammatory Bowel Disease and had his gallbladder removed by doctors who were trying to throw anything at the problem to see what stuck. He is left avoiding certain foods (alcohol, overly fatty foods, etc) and some medications for fear of episodes like what happened last night.</p>
+  <p>Last night was wretched. Plain and simple. My husband has Inflammatory Bowel Disease and had his gallbladder removed by doctors who were trying to throw anything at the problem to see what stuck. He is left avoiding certain foods (alcohol, overly fatty foods, etc) and some medications for fear of episodes like what happened last night.</p>
 
 <p>Without knowing there would be a reaction, my husband ate Yakisoba cooked in sesame  oil. After doing research this morning, I have come to learn sesame is a high fat oil and is likely what triggered the monsoon of pain that ensued in his poor body.</p>
 
@@ -43,10 +48,26 @@
 
 <p>Anyway, that was why I didn’t post yesterday. It was all a tad chaotic if I do say so myself. We have an action plan for meds to take that helped and such so hopefully if this comes up again we will be prepared! And I will bring a bucket!</p>
 
-  </main>
 
   <footer>
-    <p>&copy; 2027 hollybury.github.io</p>
+    <p>&copy; 2026 Holly's Berried Treasures</p>
   </footer>
+
+  <script>
+    const themeButton = document.getElementById('theme-toggle');
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      themeButton.textContent = isDark ? 'Light mode' : 'Dark mode';
+    }
+
+    applyTheme(document.documentElement.classList.contains('dark'));
+
+    themeButton.addEventListener('click', () => {
+      const isDark = !document.documentElement.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      applyTheme(isDark);
+    });
+  </script>
 </body>
 </html>
