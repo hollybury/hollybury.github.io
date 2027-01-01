@@ -1,49 +1,157 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ page.title | default: "Holly's Berried Treasures" }}</title>
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <script>
-    if (localStorage.getItem('theme') === 'dark') {
-      document.documentElement.classList.add('dark');
-    }
-  </script>
-</head>
-<body>
-  <header>
-    <h1>Holly's Berried Treasures</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="blog.html">Blog</a>
-      <a href="gallery.html">Gallery</a>
-      <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
-    </nav>
-  </header>
+@font-face {
+  font-family: "Fedoro";
+  src: url("/assets/fonts/Federo-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
 
-  {{ content }}
+body {
+  background-color: #000000;
+  background-image: url("/assets/images/holly-background.svg");
+  background-repeat: repeat;
+  background-size: 300px 270px;
+  margin: 0;
+  padding: 1rem;
+  font-weight: bold;
+}
 
-  <footer>
-    <p>&copy; 2026 Holly's Berried Treasures</p>
-  </footer>
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 1rem;
+}
 
-  <script>
-    const themeButton = document.getElementById('theme-toggle');
+header h1 {
+  font-family: "Fedoro", cursive;
+  font-size: 4.75rem;
+  color: #FFFFFF;
+  margin: 0.5rem 0 0;
+  line-height: 1.1;
+}
 
-    function applyTheme(isDark) {
-      document.documentElement.classList.toggle('dark', isDark);
-      themeButton.textContent = isDark ? 'Light mode' : 'Dark mode';
-    }
+header nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.25rem;
+}
 
-    applyTheme(document.documentElement.classList.contains('dark'));
+header nav a {
+  font-family: "Fedoro", cursive;
+  font-size: 1.4625rem;
+  color: #222222;
+  background-color: #FFFFFF;
+  padding: 0.68rem 1.53rem;
+  border-radius: 8px;
+  border: 2px solid #FFFFFF;
+  text-decoration: none;
+  min-width: 6.8rem;
+  text-align: center;
+}
 
-    themeButton.addEventListener('click', () => {
-      const isDark = !document.documentElement.classList.contains('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      applyTheme(isDark);
-    });
-  </script>
-</body>
-</html>
+header nav a:hover {
+  background-color: #F0F0F0;
+  border-color: #222222;
+}
 
+main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1400px;
+  margin: 1rem auto 0;
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  padding: 2.6rem;
+}
+
+footer {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.theme-toggle {
+  font-family: "Fedoro", cursive;
+  font-size: 1.4625rem;
+  color: #222222;
+  background-color: #FFFFFF;
+  padding: 0.68rem 1.53rem;
+  border-radius: 8px;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+  min-width: 6.8rem;
+}
+
+.dark body {
+  background-color: #0B0B0B;
+  color: #F0F0F0;
+}
+
+.dark main {
+  background-color: #1E1E1E;
+  color: #F0F0F0;
+}
+
+.dark main a {
+  color: #9FD8FF;
+}
+
+.dark header nav a,
+.dark .theme-toggle {
+  background-color: #1E1E1E;
+  color: #F0F0F0;
+  border-color: #F0F0F0;
+}
+
+.dark header nav a:hover,
+.dark .theme-toggle:hover {
+  background-color: #333333;
+}
+
+.carousel {
+  max-width: 900px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.carousel .slide {
+  display: none;
+  margin: 0;
+}
+
+.carousel .slide.active {
+  display: block;
+}
+
+.carousel img {
+  max-width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-grid figure {
+  margin: 0;
+  text-align: center;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 8px;
+}
